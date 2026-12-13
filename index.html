@@ -891,6 +891,12 @@ img,svg,canvas,video{max-width:100%}
 <input type="file" id="photoIn" multiple accept="image/*" class="hide">
 <input type="file" id="mergeIn" multiple accept=".html,.htm,.json" class="hide">
 
+<script>/* Compatibilidad: detecta navegadores antiguos (p. ej. iPad con iOS 10) */
+(function(){ try{ new Function('var a={b:1},c=a?.b??0;c||=1;var d={...a};'); }catch(e){ window.__legacy=1; }
+  if(!Array.prototype.at){ Array.prototype.at = function(i){ i = Math.trunc(i)||0; if(i<0) i += this.length; return this[i]; }; }
+  window.addEventListener('load', function(){ setTimeout(function(){ var m=document.getElementById('main'); if(m && !m.children.length && !document.getElementById('bdOld')){ var d=document.createElement('div'); d.id='bdOld'; d.setAttribute('style','position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:#1b1440;color:#fff;font:17px/1.5 -apple-system,Helvetica,Arial,sans-serif;padding:40px 28px;text-align:center'); d.innerHTML='<div style="font-size:48px">🎹</div><h2 style="margin:10px 0">Baudante no pudo iniciar en este navegador</h2><p>Revisa tu conexión a internet y recarga la página. Si sigue en blanco, actualiza el sistema del equipo o abre Baudante en otro navegador.</p><button onclick="location.reload()" style="margin-top:14px;font-size:17px;padding:12px 22px;border-radius:12px;border:0;background:#fff;color:#1b1440;font-weight:700">Recargar</button><p style="opacity:.6;font-size:13px;margin-top:24px">Developed by Baudy 🎹</p>'; document.body.appendChild(d); } }, 6000); });
+  if(!String.prototype.at){ String.prototype.at = function(i){ i = Math.trunc(i)||0; if(i<0) i += this.length; return this.charAt(i) || undefined; }; }
+})();</script>
 <script>
 const APP_SRC = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 /* =========================================================
@@ -4020,5 +4026,7 @@ A.install = () => installApp();
 checkBadges(true); render();
 if(!S.settings.onboarded || !S.settings.avatar) openProfile(true); else maybeDailyPromise();
 </script>
+<script>if(window.__legacy){ document.write('<link rel="stylesheet" href="legacy.css?v=12"><script src="app-legacy.js?v=12"><\/script>'); }</script>
+
 </body>
 </html>
